@@ -1,0 +1,14 @@
+# dsh-openspec bundle patch: one insert row for the OpenSpec integration
+# plugin. Later bundle layers and the user's profile cordis.patch.yml can
+# address this row by id (`openspec`) to override its config, e.g.:
+#
+#   - update:
+#       - id: openspec
+#         config:
+#           skillsEnabled: false
+#           cliPath: /usr/local/bin/openspec
+
+- insert:
+    - id: openspec
+      name: dsh-openspec
+      config: {}

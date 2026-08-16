@@ -1,0 +1,38 @@
+{
+  "name": "dsh-openspec",
+  "version": "0.1.0",
+  "description": "OpenSpec (spec-driven development) for DeepSeek Harness: bundled SDD workflow skills plus native tools wrapping the openspec CLI",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "openspec",
+    "spec-driven-development",
+    "plugin",
+    "cordis"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "skills",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-skill": "^0.1.0-rc.6",
+    "@deepseek-ai/dsh-tools": "^0.1.0-rc.6",
+    "@deepseek-ai/schemastery": "^0.1.0-rc.6"
+  },
+  "dependencies": {
+    "yaml": "^2.4.0"
+  },
+  "scripts": {
+    "test": "node --test test/core.test.mjs"
+  }
+}

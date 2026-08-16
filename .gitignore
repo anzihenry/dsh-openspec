@@ -1,0 +1,5 @@
+# node_modules 是本地开发的符号链接（指向 dsh 安装目录的依赖），
+# 不带斜杠以同时忽略目录与符号链接两种形态。
+node_modules
+*.log
+.DS_Store
