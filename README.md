@@ -62,3 +62,9 @@ agent: openspec_context  → 无根 → openspec_init
 
 - [OpenSpec 分析](docs/openspec-analysis.md)
 - [插件设计](docs/dsh-openspec-design.md)
+
+## License
+
+- 插件本体（`plugins/dsh-openspec` 除 `skills/` 外）：MIT，见 [LICENSE](LICENSE)。
+- 捆绑的 OpenSpec 技能（`plugins/dsh-openspec/skills/`）：版权归
+  OpenSpec Contributors（MIT），来源与许可证全文见 [NOTICE](NOTICE)。
