@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: plugins/dsh-openspec/package-lock.json
+
+      - name: Install dependencies
+        working-directory: plugins/dsh-openspec
+        run: npm ci --legacy-peer-deps --no-audit --no-fund
+
+      - name: Unit tests
+        working-directory: plugins/dsh-openspec
+        run: npm test
+
+      - name: Quality checks (bundled skills, configs, syntax)
+        run: node scripts/check-quality.mjs
+
+      - name: Verify publishable package contents
+        working-directory: plugins/dsh-openspec
+        run: npm pack --dry-run

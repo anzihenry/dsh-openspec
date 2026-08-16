@@ -63,6 +63,26 @@ agent: openspec_context  → 无根 → openspec_init
 - [OpenSpec 分析](docs/openspec-analysis.md)
 - [插件设计](docs/dsh-openspec-design.md)
 
+## CI 与发布
+
+GitHub Actions 配置在 [`.github/workflows/`](.github/workflows/)：
+
+- **质量门禁（`ci.yml`）**：push/PR 触发——单元测试（`npm test`）、
+  质量脚本（`node scripts/check-quality.mjs`：捆绑技能完整性/frontmatter 校验、
+  cordis.patch.yml 与 package.json 结构、GitHub 模板、源码语法）、
+  `npm pack --dry-run` 打包清单核对。
+- **自动发布（`release.yml`）**：推送 `v*` tag 触发（推荐），或手动
+  `workflow_dispatch` 输入版本号触发。流程：tag 与 `package.json` 版本一致性校验
+  → 测试与质量门禁 → `npm pack` 核对 → 发布 npm（配置 `NPM_TOKEN` secret 时；
+  未配置则跳过并警告）→ 创建 GitHub Release。
+
+```sh
+# 发布一个新版本（以 patch 为例）
+cd plugins/dsh-openspec
+npm version patch          # bump 到 0.1.1 并打 tag（需本地已提交、工作区干净）
+git push && git push --tags
+```
+
 ## License
 
 - 插件本体（`plugins/dsh-openspec` 除 `skills/` 外）：MIT，见 [LICENSE](LICENSE)。
