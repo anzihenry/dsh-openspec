@@ -1,0 +1,75 @@
+name: Bug report
+description: Report a bug in the dsh-openspec plugin
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please fill in as much as you can — the environment
+        details below are what make the bug reproducible.
+  - type: input
+    id: dsh-version
+    attributes:
+      label: dsh version
+      description: Output of `dsh --version`
+      placeholder: "0.1.0-rc.6"
+    validations:
+      required: true
+  - type: input
+    id: openspec-version
+    attributes:
+      label: openspec CLI version
+      description: Output of `openspec --version`
+      placeholder: "1.9.0"
+    validations:
+      required: true
+  - type: input
+    id: profile
+    attributes:
+      label: Profile
+      description: Which dsh profile you are running (web / headless / custom)
+      placeholder: "web"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior. Include the skill or `openspec_*` tool involved if relevant.
+      placeholder: "The openspec_status tool returned ... / the openspec-propose skill was not in the catalog ..."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps to trigger the bug (workspace layout, commands, agent prompt).
+      placeholder: |
+        1. Install plugin into profile ...
+        2. Run `dsh web` / headless with prompt ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / error output
+      description: Paste relevant stderr, tool results, or session excerpts.
+      render: shell
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js version, whether the workspace has an `openspec/` root, and the profile `cordis.patch.yml` snippet if customized.
+      placeholder: |
+        - OS: macOS 15
+        - Node: v24.19.0
+        - openspec/ root: no
+        - config: `cliPath: openspec`, defaults otherwise

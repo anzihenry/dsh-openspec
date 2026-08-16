@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an improvement or new capability for the dsh-openspec plugin
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Describe the problem you're solving, not just the
+        feature — that keeps the discussion focused on the outcome.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: The workflow gap or friction you hit while using OpenSpec through dsh.
+      placeholder: "The agent has to manually run several openspec commands to ..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed capability
+      description: What the plugin should do differently — a new skill, a new `openspec_*` tool, config option, or UI integration.
+      placeholder: "A new openspec_store tool that wraps `openspec store ...`..."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other ways you tried to achieve the same result (bash, other plugins, openspec native install).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the plugin this touches
+      options:
+        - Skills (bundled openspec workflow skills)
+        - Tools (openspec_* native tools)
+        - Config / installation (bundle patch, cordis.patch.yml)
+        - Docs / tests
+        - Other
+    validations:
+      required: true
