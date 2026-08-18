@@ -73,8 +73,10 @@ GitHub Actions 配置在 [`.github/workflows/`](.github/workflows/)：
   `npm pack --dry-run` 打包清单核对。
 - **自动发布（`release.yml`）**：推送 `v*` tag 触发（推荐），或手动
   `workflow_dispatch` 输入版本号触发。流程：tag 与 `package.json` 版本一致性校验
-  → 测试与质量门禁 → `npm pack` 核对 → 发布 npm（配置 `NPM_TOKEN` secret 时；
-  未配置则跳过并警告）→ 创建 GitHub Release。
+  → 测试与质量门禁 → `npm pack` 核对 → **npm Trusted Publishing（OIDC）发布**
+  （`npm publish --provenance`，无 token、无 OTP，自动生成 SLSA provenance，
+  要求 npm 包页面已配置 Trusted Publisher：owner `anzihenry` / repo `dsh-openspec`
+  / workflow `release.yml`）→ 创建 GitHub Release。
 
 ```sh
 # 发布一个新版本（以 patch 为例）
