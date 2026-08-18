@@ -1,17 +1,22 @@
 name: Release
 
-# Automatic version publishing for dsh-openspec.
+# Automatic version publishing for dsh-openspec via npm Trusted Publishing
+# (OIDC) — no npm tokens, no OTP, automatic provenance.
 #
 # Trigger paths:
 #   1. Pushing a `v*` tag (recommended): the tag must match the version in
 #      plugins/dsh-openspec/package.json, e.g.
 #          cd plugins/dsh-openspec && npm version patch && git push --tags
 #   2. Manual dispatch (workflow_dispatch): enter the exact version already
-#      present in package.json; a GitHub Release (and npm publish, when
-#      NPM_TOKEN is configured) is created for it.
+#      present in package.json; npm publish and a GitHub Release follow.
 #
-# The npm publish step is skipped with a warning when the NPM_TOKEN secret is
-# not configured; the GitHub Release is always created.
+# Requirements:
+#   - npm account with a Trusted Publisher configured for this repository:
+#     npmjs.com package page → Manage Access / Trusted publishing →
+#     GitHub owner `anzihenry`, repository `dsh-openspec`,
+#     workflow filename `release.yml`, environment empty.
+#   - Node 24 runner (npm 11+) — OIDC token exchange requires npm >= 11.5.
+#   - The package must exist on npm (first publish is a one-time manual step).
 
 on:
   push:
@@ -25,6 +30,7 @@ on:
 
 permissions:
   contents: write # create GitHub Releases
+  id-token: write # npm Trusted Publishing (OIDC)
 
 jobs:
   release:
@@ -37,7 +43,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
           cache: npm
           cache-dependency-path: plugins/dsh-openspec/package-lock.json
@@ -81,16 +87,9 @@ jobs:
         working-directory: plugins/dsh-openspec
         run: npm pack --dry-run
 
-      - name: Publish to npm
+      - name: Publish to npm (Trusted Publishing / OIDC)
         working-directory: plugins/dsh-openspec
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          if [[ -z "${NODE_AUTH_TOKEN}" ]]; then
-            echo "::warning::NPM_TOKEN secret not configured — skipping npm publish (GitHub Release is still created)."
-            exit 0
-          fi
-          npm publish
+        run: npm publish --provenance
 
       - name: Create GitHub Release
         env:
