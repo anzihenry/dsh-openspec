@@ -1,6 +1,6 @@
 {
   "name": "dsh-openspec",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "OpenSpec (spec-driven development) for DeepSeek Harness: bundled SDD workflow skills plus native tools wrapping the openspec CLI",
   "keywords": [
     "deepseek-harness",
@@ -11,6 +11,10 @@
     "cordis"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anzihenry/dsh-openspec.git"
+  },
   "type": "module",
   "main": "lib/index.js",
   "files": [

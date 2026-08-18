@@ -129,7 +129,12 @@ if (pkg) {
   }
   if (pkg.dsh?.bundle?.patch !== "./cordis.patch.yml") fail(`package.json dsh.bundle.patch invalid`);
   if (!/^MIT$/.test(pkg.license ?? "")) fail(`package.json license not MIT`);
-  if (failures.length === 0) ok(`name/main/files/dsh.bundle/license valid (v${pkg.version})`);
+  // npm Trusted Publishing (OIDC) provenance requires repository.url to match
+  // the GitHub repository the workflow runs in.
+  if (pkg.repository?.url !== "git+https://github.com/anzihenry/dsh-openspec.git") {
+    fail(`package.json repository.url invalid: ${JSON.stringify(pkg.repository?.url)}`);
+  }
+  if (failures.length === 0) ok(`name/main/files/dsh.bundle/license/repository valid (v${pkg.version})`);
 }
 
 console.log("cordis.patch.yml (dsh bundle patch)");
